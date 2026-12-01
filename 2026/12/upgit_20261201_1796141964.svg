@@ -1,0 +1,77 @@
+<svg viewBox="0 0 680 216" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    :root {
+      --lumi-ink: light-dark(#000000, #e0e0e0);
+      --lumi-muted: light-dark(#5f6368, #9aa0a6);
+      --lumi-dim: light-dark(#f2f0f0, #242528);
+      --lumi-container: light-dark(#e8e6e6, #2d2f33);
+      --lumi-outline: light-dark(#727676, #9a9b9c);
+      --lumi-accent-bg: light-dark(#dcf1ff, #192967);
+      --lumi-primary: light-dark(#3186ff, #9dd2ff);
+      --lumi-sans: 'Google Sans Flex', var(--font-family, 'Google Sans', sans-serif);
+      --lumi-mono: 'Google Sans Code', ui-monospace, monospace;
+    }
+    text { font-weight: 400; stroke: none; }
+    .t-l1 { font-family: var(--lumi-sans); font-size: 14px; fill: var(--lumi-ink); }
+    .t-l2 { font-family: var(--lumi-mono); font-size: 12px; font-style: italic; fill: var(--lumi-ink); }
+    .t-l4 { font-family: var(--lumi-sans); font-size: 12px; fill: var(--lumi-muted); }
+    .node-step { fill: var(--lumi-dim); stroke: none; }
+    .node-focal { fill: var(--lumi-accent-bg); stroke: var(--lumi-primary); stroke-width: 1.25; }
+    .node-store { fill: var(--lumi-container); stroke: var(--lumi-outline); stroke-width: 1; }
+    .edge-seg { fill: none; stroke: var(--lumi-ink); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 0 4; }
+    .edge-arrow { fill: none; stroke: var(--lumi-ink); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 0 4; marker-end: url(#lumi-caret-diff); }
+  </style>
+  <defs>
+    <marker id="lumi-caret-diff" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 3 1.2 L 7.5 5 L 3 8.8" fill="none" stroke="var(--lumi-ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  
+  <text class="t-l4" x="20" y="20">Forward Noising (training target)</text>
+  <rect class="node-store" x="20" y="32" width="152" height="64" rx="32" />
+  <text class="t-l1" x="96" y="54" text-anchor="middle" dominant-baseline="central">Real Data</text>
+  <text class="t-l2" x="96" y="74" text-anchor="middle" dominant-baseline="central">U^(0)</text>
+
+  <line class="edge-seg" x1="180" y1="64" x2="194" y2="64" />
+  <rect x="198" y="54" width="56" height="20" rx="10" fill="var(--lumi-dim)" />
+  <text class="t-l2" x="226" y="64" text-anchor="middle" dominant-baseline="central">+ eps</text>
+  <line class="edge-arrow" x1="258" y1="64" x2="270" y2="64" />
+
+  <rect class="node-step" x="278" y="32" width="144" height="64" rx="32" />
+  <text class="t-l1" x="350" y="54" text-anchor="middle" dominant-baseline="central">Noisy Step j</text>
+  <text class="t-l2" x="350" y="74" text-anchor="middle" dominant-baseline="central">U^(j)</text>
+
+  <line class="edge-seg" x1="430" y1="64" x2="444" y2="64" />
+  <rect x="448" y="54" width="56" height="20" rx="10" fill="var(--lumi-dim)" />
+  <text class="t-l2" x="476" y="64" text-anchor="middle" dominant-baseline="central">+ eps</text>
+  <line class="edge-arrow" x1="508" y1="64" x2="520" y2="64" />
+
+  <rect class="node-step" x="528" y="32" width="132" height="64" rx="32" />
+  <text class="t-l1" x="594" y="54" text-anchor="middle" dominant-baseline="central">Pure Noise</text>
+  <text class="t-l2" x="594" y="74" text-anchor="middle" dominant-baseline="central">U^(J) ~ N(0,I)</text>
+
+  
+  <text class="t-l4" x="20" y="124">Reverse Denoising (inference, j = J -&gt; 0)</text>
+  <rect class="node-step" x="20" y="136" width="132" height="64" rx="32" />
+  <text class="t-l1" x="86" y="158" text-anchor="middle" dominant-baseline="central">Sample z</text>
+  <text class="t-l2" x="86" y="178" text-anchor="middle" dominant-baseline="central">U^(J) = z</text>
+
+  <line class="edge-seg" x1="160" y1="168" x2="174" y2="168" />
+  <rect x="178" y="158" width="68" height="20" rx="10" fill="var(--lumi-dim)" />
+  <text class="t-l2" x="212" y="168" text-anchor="middle" dominant-baseline="central">- eps_th</text>
+  <line class="edge-arrow" x1="250" y1="168" x2="262" y2="168" />
+
+  <rect class="node-focal" x="270" y="136" width="148" height="64" rx="32" />
+  <text class="t-l1" x="344" y="158" text-anchor="middle" dominant-baseline="central">Denoise Step</text>
+  <text class="t-l2" x="344" y="178" text-anchor="middle" dominant-baseline="central">U^(j) -&gt; U^(j-1)</text>
+
+  <line class="edge-seg" x1="426" y1="168" x2="440" y2="168" />
+  <rect x="444" y="158" width="68" height="20" rx="10" fill="var(--lumi-dim)" />
+  <text class="t-l2" x="478" y="168" text-anchor="middle" dominant-baseline="central">- eps_th</text>
+  <line class="edge-arrow" x1="516" y1="168" x2="528" y2="168" />
+
+  <rect class="node-store" x="536" y="136" width="124" height="64" rx="32" />
+  <text class="t-l1" x="598" y="158" text-anchor="middle" dominant-baseline="central">Valid Output</text>
+  <text class="t-l2" x="598" y="178" text-anchor="middle" dominant-baseline="central">U^(0)</text>
+</svg>
