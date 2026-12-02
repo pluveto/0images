@@ -1,0 +1,65 @@
+<svg viewBox="0 0 680 224" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    :root {
+      --lumi-ink: light-dark(#000000, #e0e0e0);
+      --lumi-muted: light-dark(#5f6368, #9aa0a6);
+      --lumi-dim: light-dark(#f2f0f0, #242528);
+      --lumi-outline: light-dark(#727676, #9a9b9c);
+      --lumi-blue: light-dark(#2575fc, #9dd2ff);
+      --lumi-green: light-dark(#228a49, #50e389);
+      --lumi-sans: 'Google Sans Flex', var(--font-family, 'Google Sans', sans-serif);
+      --lumi-mono: 'Google Sans Code', ui-monospace, monospace;
+    }
+    text { font-weight: 400; stroke: none; }
+    .t-l1 { font-family: var(--lumi-sans); font-size: 14px; fill: var(--lumi-ink); }
+    .t-l2 { font-family: var(--lumi-mono); font-size: 12px; font-style: italic; fill: var(--lumi-ink); }
+    .t-l4 { font-family: var(--lumi-sans); font-size: 12px; fill: var(--lumi-muted); }
+    .axis { fill: none; stroke: var(--lumi-outline); stroke-width: 1.25; }
+    .flow-up { fill: none; stroke: var(--lumi-blue); stroke-width: 2; stroke-linecap: round; marker-end: url(#lumi-caret-fm-b); }
+    .flow-dn { fill: none; stroke: var(--lumi-green); stroke-width: 2; stroke-linecap: round; marker-end: url(#lumi-caret-fm-g); }
+    .dot-z { fill: var(--lumi-outline); stroke: none; }
+    .dot-u-b { fill: var(--lumi-blue); stroke: none; }
+    .dot-u-g { fill: var(--lumi-green); stroke: none; }
+  </style>
+  <defs>
+    <marker id="lumi-caret-fm-b" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 3 1.5 L 7.5 5 L 3 8.5" fill="none" stroke="var(--lumi-blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="lumi-caret-fm-g" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 3 1.5 L 7.5 5 L 3 8.5" fill="none" stroke="var(--lumi-green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  
+  <polyline class="axis" points="48,30 48,184 378,184" />
+  <text class="t-l2" x="34" y="54" text-anchor="end">+1</text>
+  <text class="t-l2" x="34" y="108" text-anchor="end">0</text>
+  <text class="t-l2" x="34" y="162" text-anchor="end">-1</text>
+  <text class="t-l2" x="22" y="108" text-anchor="middle">a</text>
+
+  <text class="t-l4" x="68" y="202" text-anchor="middle">tau = 0 (z)</text>
+  <text class="t-l4" x="352" y="202" text-anchor="middle">tau = 1 (U)</text>
+
+  
+  <path class="flow-up" d="M 68 88 C 160 80, 240 58, 344 52" />
+  <path class="flow-up" d="M 68 102 C 165 98, 250 70, 344 58" />
+  <path class="flow-dn" d="M 68 114 C 165 118, 250 146, 344 158" />
+  <path class="flow-dn" d="M 68 128 C 160 136, 240 158, 344 164" />
+
+  <circle class="dot-z" cx="68" cy="88" r="3.5" />
+  <circle class="dot-z" cx="68" cy="102" r="3.5" />
+  <circle class="dot-z" cx="68" cy="114" r="3.5" />
+  <circle class="dot-z" cx="68" cy="128" r="3.5" />
+
+  <circle class="dot-u-b" cx="352" cy="52" r="4" />
+  <circle class="dot-u-b" cx="352" cy="58" r="4" />
+  <circle class="dot-u-g" cx="352" cy="158" r="4" />
+  <circle class="dot-u-g" cx="352" cy="164" r="4" />
+
+  
+  <rect x="404" y="34" width="256" height="150" rx="16" fill="var(--lumi-dim)" stroke="none" />
+  <text class="t-l1" x="532" y="64" text-anchor="middle">Flow Matching ODE</text>
+  <text class="t-l2" x="532" y="96" text-anchor="middle">da/dtau = F_theta(a, o, tau)</text>
+  <text class="t-l4" x="532" y="128" text-anchor="middle">Train: match velocity U - z</text>
+  <text class="t-l4" x="532" y="152" text-anchor="middle">Infer: integrate tau: 0 -&gt; 1</text>
+</svg>
